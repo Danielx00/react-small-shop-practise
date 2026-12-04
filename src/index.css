@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+
+:root,
+.light {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --subtle: #64748b;
+  --border: #e2e8f0;
+  --input-border: #94a3b8;
+  --input-bg: #ffffff;
+  --accent: #4f46e5;
+  --on-accent: #ffffff;
+  --active-bg: #eef2ff;
+  --active-text: #3730a3;
+  --error: #b91c1c;
+  --sale: #b91c1c;
+  --ok-bg: #d1fae5;
+  --ok-text: #065f46;
+  --info-bg: #e0f2fe;
+  --info-text: #075985;
+  --tile-indigo: #eef2ff;
+  --tile-sky: #e0f2fe;
+  --tile-amber: #fef3c7;
+  --tile-emerald: #d1fae5;
+  --tile-rose: #ffe4e6;
+  --button-text: #ffffff;
+}
+
+
+.dark {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --text: #f1f5f9;
+  --muted: #cbd5e1;
+  --subtle: #94a3b8;
+  --border: #334155;
+  --input-border: #64748b;
+  --input-bg: #0f172a;
+  --accent: #4f46e5;
+  --on-accent: #ffffff;
+  --active-bg: #312e81;
+  --active-text: #e0e7ff;
+  --error: #fca5a5;
+  --sale: #b91c1c;
+  --ok-bg: #0b3b2e;
+  --ok-text: #6ee7b7;
+  --info-bg: #0c3a52;
+  --info-text: #7dd3fc;
+  --tile-indigo: #27264f;
+  --tile-sky: #0c3a52;
+  --tile-amber: #4a3512;
+  --tile-emerald: #0b3b2e;
+  --tile-rose: #4a1d2a;
+  --button-text: #ffffff;
+}
+
+/* generate tailwind tokens */
+@theme inline {
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-content: var(--text);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-line: var(--border);
+  --color-field: var(--input-border);
+  --color-field-bg: var(--input-bg);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-active-bg: var(--active-bg);
+  --color-active-text: var(--active-text);
+  --color-danger: var(--error);
+  --color-sale: var(--sale);
+  --color-ok-bg: var(--ok-bg);
+  --color-ok-text: var(--ok-text);
+  --color-info-bg: var(--info-bg);
+  --color-info-text: var(--info-text);
+  --color-tile-indigo: var(--tile-indigo);
+  --color-tile-sky: var(--tile-sky);
+  --color-tile-amber: var(--tile-amber);
+  --color-tile-emerald: var(--tile-emerald);
+  --color-tile-rose: var(--tile-rose);
+  --color-title-button: var(--button-text);
+
+  --animate-added: added 1.5s ease-in forwards;
+  @keyframes added {
+    0%, 80% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  --animate-pop: pop 300ms ease-out;
+  @keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.35); }
+    100% { transform: scale(1); }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-content font-sans;
+  }
+}
+
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
