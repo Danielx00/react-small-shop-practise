@@ -32,6 +32,7 @@ const categories = findUniqueCategories(PRODUCTS);
 const HomePage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [allProducts, setAllProducts] = useState<Product[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const searchTerm = searchParams.get('q');
   const categoryParam = searchParams.get('category');
   const category = categories.some(category => category.id === categoryParam)
@@ -49,6 +50,7 @@ const HomePage = () => {
   useEffect(() => {
     const timer = setTimeout(() => {
       setAllProducts(PRODUCTS);
+      setIsLoading(false);
     }, 1000);
     return () => clearTimeout(timer);
   }, []);
@@ -102,7 +104,7 @@ const HomePage = () => {
             <CartDetails />
           </Card>
         </aside>
-        <ProductsList products={products} sectionTitle="Products" />
+        <ProductsList products={products} sectionTitle="Products" isLoading={isLoading} />
       </div>
     </section>
   );
