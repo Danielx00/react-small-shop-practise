@@ -6,6 +6,7 @@ const initialState: CartState = {
   items: [],
   totalQuantity: 0,
   currency: 'USD',
+  isOpen: false,
 };
 
 const cartSlice = createSlice({
@@ -29,8 +30,11 @@ const cartSlice = createSlice({
         existingItem.totalPrice += newItem.price;
       }
     },
+    toggleCart(state) {
+      state.isOpen = !state.isOpen;
+    },
   },
 });
 
-export const { addItemToCart } = cartSlice.actions;
+export const { addItemToCart, toggleCart } = cartSlice.actions;
 export default cartSlice.reducer;
