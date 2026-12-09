@@ -9,4 +9,5 @@ export interface CartState {
   items: CartItem[];
   totalQuantity: number;
   currency: 'USD' | 'EUR';
+  isOpen: boolean;
 }

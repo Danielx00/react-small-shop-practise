@@ -6,6 +6,8 @@ import { useContext } from 'react';
 import ThemeContext from '../../context/ThemeContext';
 import { ShoppingCart, Moon, Sun } from 'lucide-react';
 import { useAppSelector } from '../../store/cart/hooks';
+import { useAppDispatch } from '../../store/cart/hooks';
+import { toggleCart } from '../../store/cart/cart-slice';
 
 interface Routes {
   to: string;
@@ -42,6 +44,11 @@ const routes: Routes[] = [
 const Header = () => {
   const { toggleTheme, theme } = useContext(ThemeContext);
   const cartCount = useAppSelector(state => state.cart.totalQuantity);
+  const dispatch = useAppDispatch();
+
+  const handleOpenCart = () => {
+    dispatch(toggleCart());
+  };
   return (
     <>
       <header className="p-4 sticky top-0 z-50 flex items-center justify-between bg-surface border-b border-line md:py-4.5 md:px-8 md:justify-start gap-8 lg:px-20 lg:gap-10">
@@ -94,6 +101,7 @@ const Header = () => {
               aria-label={`Open cart, ${cartCount} ${cartCount === 1 ? 'item' : 'items'}`}
               className={`${iconClasses} relative`}
               type="button"
+              onClick={handleOpenCart}
             >
               <ShoppingCart aria-hidden className="size-5 mx-auto" />
 

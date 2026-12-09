@@ -1,12 +1,18 @@
 import Button from '../../../components/common/Button/Button';
-import { useAppSelector } from '../../../store/cart/hooks';
+import { useAppSelector, useAppDispatch } from '../../../store/cart/hooks';
 import { formatPrice } from '../../../utils/formatPrice';
+import { toggleCart } from '../../../store/cart/cart-slice';
 
 const CartDetails = () => {
+  const dispatch = useAppDispatch();
   let content: React.ReactNode | null = null;
   const items = useAppSelector(state => state.cart.items);
   const totalPrice = items.reduce((sum, item) => sum + item.totalPrice, 0);
   const shopCurrency = useAppSelector(state => state.cart.currency);
+
+  const handleOpenCheckoutCart = () => {
+    dispatch(toggleCart());
+  };
 
   if (items.length > 0) {
     content = (
@@ -37,7 +43,9 @@ const CartDetails = () => {
             {formatPrice(totalPrice, shopCurrency)}
           </span>
         </div>
-        <Button className="w-full mt-3">Checkout</Button>
+        <Button onClick={handleOpenCheckoutCart} className="w-full mt-3">
+          Checkout
+        </Button>
       </>
     );
   }
