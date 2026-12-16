@@ -1,6 +1,6 @@
 import type { Product } from '../../types/Products/products.types';
 
-export type CartItem = Pick<Product, 'id' | 'name'> & {
+export type CartItem = Pick<Product, 'id' | 'name' | 'price' | 'image'> & {
   totalPrice: number;
   quantity: number;
 };
