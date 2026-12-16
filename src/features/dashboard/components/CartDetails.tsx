@@ -19,7 +19,7 @@ const CartDetails = () => {
       <>
         <ul
           aria-label="Shopping cart list"
-          className="max-h-60 overflow-x-auto scrollbar-thumb-subtle"
+          className="overflow-y-auto scrollbar-thumb-subtle"
         >
           {items?.map(item => (
             <li className="mb-2 last:mb-3 pr-1" key={item.id}>
