@@ -31,11 +31,6 @@ const routes: Routes[] = [
     name: 'Products',
   },
   {
-    to: '/deals',
-    end: false,
-    name: 'Deals',
-  },
-  {
     to: '/account',
     end: false,
     name: 'Account',
