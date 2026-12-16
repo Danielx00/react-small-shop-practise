@@ -87,8 +87,8 @@ const HomePage = () => {
         />
       </div>
       <div className="flex-1 lg:grid lg:grid-cols-[auto_1fr] lg:items-start gap-6">
-        <aside className="hidden lg:block mt-10 lg:sticky lg:top-28">
-          <Card title="Categories" className="w-xs">
+        <aside className="hidden lg:flex lg:flex-col mt-10 lg:sticky lg:top-28 lg:max-h-[calc(100dvh-9rem)] lg:overflow-y-auto">
+          <Card title="Categories" className="w-xs shrink-0">
             <ul aria-label="Product categories desktop">
               {categories.map(item => (
                 <CartCategoryItem
@@ -100,7 +100,7 @@ const HomePage = () => {
               ))}
             </ul>
           </Card>
-          <Card title="Your cart" className="w-xs mt-5">
+          <Card title="Your cart" className="w-xs mt-5 flex flex-col min-h-0 has-[ul]:min-h-60">
             <CartDetails />
           </Card>
         </aside>

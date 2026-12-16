@@ -1,13 +1,13 @@
 import Button from '../../../components/common/Button/Button';
 import { useAppSelector, useAppDispatch } from '../../../store/cart/hooks';
 import { formatPrice } from '../../../utils/formatPrice';
-import { toggleCart } from '../../../store/cart/cart-slice';
+import { selectCartTotal, toggleCart } from '../../../store/cart/cart-slice';
 
 const CartDetails = () => {
   const dispatch = useAppDispatch();
   let content: React.ReactNode | null = null;
   const items = useAppSelector(state => state.cart.items);
-  const totalPrice = items.reduce((sum, item) => sum + item.totalPrice, 0);
+  const totalPrice = useAppSelector(selectCartTotal);
   const shopCurrency = useAppSelector(state => state.cart.currency);
 
   const handleOpenCheckoutCart = () => {
@@ -17,10 +17,7 @@ const CartDetails = () => {
   if (items.length > 0) {
     content = (
       <>
-        <ul
-          aria-label="Shopping cart list"
-          className="max-h-60 overflow-x-auto scrollbar-thumb-subtle"
-        >
+        <ul aria-label="Shopping cart list" className="overflow-y-auto scrollbar-thumb-subtle">
           {items?.map(item => (
             <li className="mb-2 last:mb-3 pr-1" key={item.id}>
               <span className="flex items-center justify-between gap-4">
