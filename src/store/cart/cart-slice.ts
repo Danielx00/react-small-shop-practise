@@ -1,6 +1,7 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import type { CartItem, CartState } from '../../types/Cart/cart.types';
+import type { CartState } from '../../types/Cart/cart.types';
 import type { Product } from '../../types/Products/products.types';
+import type { RootState } from '../index';
 
 const initialState: CartState = {
   items: [],
@@ -25,7 +26,7 @@ const cartSlice = createSlice({
           totalPrice: newItem.price,
           quantity: 1,
           price: newItem.price,
-          image: newItem.image
+          image: newItem.image,
         });
       } else {
         existingItem.quantity++;
@@ -35,26 +36,23 @@ const cartSlice = createSlice({
     toggleCart(state) {
       state.isOpen = !state.isOpen;
     },
-    increaseItemQuantity(state, action: PayloadAction<CartItem>) {
-      const clickedItem = action.payload;
-      const itemIndex = state.items.findIndex(item => item.id === clickedItem.id);
-      if (itemIndex !== -1) {
-        state.items[itemIndex].quantity++;
+    increaseItemQuantity(state, action: PayloadAction<number>) {
+      const cartItem = state.items.find(item => item.id === action.payload);
+      if (cartItem) {
+        cartItem.quantity++;
         state.totalQuantity++;
-        state.items[itemIndex].totalPrice += clickedItem.price;
+        cartItem.totalPrice += cartItem.price;
       }
     },
-    decreaseItemQuantity(state, action: PayloadAction<CartItem>) {
-      const clickedItem = action.payload;
-      const cartItem = state.items.find(item => item.id === clickedItem.id);
+    decreaseItemQuantity(state, action: PayloadAction<number>) {
+      const cartItem = state.items.find(item => item.id === action.payload);
       if (cartItem) {
+        state.totalQuantity--;
         if (cartItem.quantity > 1) {
           cartItem.quantity--;
-          state.totalQuantity--;
-          cartItem.totalPrice -= clickedItem.price;
+          cartItem.totalPrice -= cartItem.price;
         } else {
-          state.items = state.items.filter(item => item.id !== clickedItem.id);
-          state.totalQuantity--;
+          state.items = state.items.filter(item => item.id !== action.payload);
         }
       }
     },
@@ -63,4 +61,8 @@ const cartSlice = createSlice({
 
 export const { addItemToCart, toggleCart, increaseItemQuantity, decreaseItemQuantity } =
   cartSlice.actions;
+
+export const selectCartTotal = (state: RootState) =>
+  state.cart.items.reduce((sum, item) => sum + item.totalPrice, 0);
+
 export default cartSlice.reducer;
