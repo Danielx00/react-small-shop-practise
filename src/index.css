@@ -104,6 +104,15 @@
 }
 
 @layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  /* lock background scroll while a modal is open */
+  html:has(#modal dialog[open]) {
+    overflow: hidden;
+  }
+
   body {
     @apply bg-bg text-content font-sans;
   }
