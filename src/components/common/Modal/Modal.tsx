@@ -20,7 +20,7 @@ const Modal = ({ children, className, onClose }: Props) => {
         onClick={onClose}
       />
       <motion.dialog
-        className={`bg-surface min-w-full h-dvh sm:h-fit sm:min-w-md sm:min-h-1/3 md:min-w-xl  lg:min-w-1/3 rounded-xl m-auto p-5 shadow-md fixed inset-0 z-1000 ${className ?? ''}`}
+        className={`bg-surface min-w-full h-dvh max-h-dvh overflow-y-auto sm:h-fit sm:min-w-md sm:min-h-1/3 md:min-w-xl  lg:min-w-1/3 rounded-xl m-auto p-5 shadow-md fixed inset-0 z-1000 ${className ?? ''}`}
         ref={dialog}
         variants={{
           hidden: { opacity: 0, y: 100 },
