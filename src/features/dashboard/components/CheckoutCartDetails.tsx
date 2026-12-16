@@ -59,7 +59,9 @@ const CheckoutCartDetails = () => {
         </p>
         <div className="mt-auto">
           <Button className="w-full mt-4 block">Continue to checkout</Button>
-          <Button className="w-full mt-4 block">Keep shopping</Button>
+          <Button variant="secondary" className="w-full mt-4 block">
+            Keep shopping
+          </Button>
         </div>
       </>
     );
