@@ -44,7 +44,9 @@ const CheckoutCartDetails = () => {
                     <Plus className={iconClasses} onClick={() => handleAddItemQuantity(item)} />
                   </div>
                 </div>
-                <p className="text-sm text-content font-bold">{formatPrice(item.totalPrice)}</p>
+                <p className="text-sm text-content font-bold">
+                  {formatPrice(item.totalPrice, cart.currency)}
+                </p>
               </div>
             </li>
           ))}
@@ -52,7 +54,7 @@ const CheckoutCartDetails = () => {
         <div className="border text-line mt-4"></div>
         <div className="flex justify-between mt-3 px-2">
           <p className="text-content text-lg font-bold">Subtotal</p>
-          <p className="text-content text-lg font-bold">{formatPrice(totalPrice)}</p>
+          <p className="text-content text-lg font-bold">{formatPrice(totalPrice, cart.currency)}</p>
         </div>
         <p className="text-xs text-subtle px-2">
           Delivery and payyment are chosen in the next step
