@@ -18,7 +18,14 @@ const CheckoutCart = () => {
         <Modal onClose={handleCloseCheckoutCart} className="flex flex-col">
           <div className="flex justify-between items-center pb-5">
             <p className="text-xl font-medium text-content">Checkout</p>
-            <X onClick={handleCloseCheckoutCart} className="cursor-pointer text-content" />
+            <button
+              type="button"
+              aria-label="Close checkout"
+              onClick={handleCloseCheckoutCart}
+              className="cursor-pointer text-content rounded-md"
+            >
+              <X aria-hidden="true" />
+            </button>
           </div>
           <CheckoutCartDetails />
         </Modal>
