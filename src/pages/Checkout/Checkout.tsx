@@ -12,7 +12,7 @@ const CheckoutPage = () => {
     <>
       <Link
         to="/"
-        className="mt-5 flex items-center text-xs text-subtle transition-colors hover:text-muted md:hidden"
+        className="mt-5 w-fit flex items-center text-xs text-subtle transition-colors hover:text-muted md:hidden"
       >
         <ArrowLeft className="mr-1 w-3.75 h-3.75" />
         <span>Back to products</span>
