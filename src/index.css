@@ -104,9 +104,6 @@
 }
 
 @layer base {
-  html {
-    scrollbar-gutter: stable;
-  }
 
   /* lock background scroll while a modal is open */
   html:has(#modal dialog[open]) {

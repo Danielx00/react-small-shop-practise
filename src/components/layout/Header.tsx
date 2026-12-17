@@ -1,4 +1,4 @@
-import { NavLink, Link } from 'react-router-dom';
+import { NavLink, Link, useLocation } from 'react-router-dom';
 import appLogo from '../../assets/logo.png';
 
 import SearchBar from '../common/SearchBar/SearchBar';
@@ -40,6 +40,8 @@ const Header = () => {
   const { toggleTheme, theme } = useContext(ThemeContext);
   const cartCount = useAppSelector(state => state.cart.totalQuantity);
   const dispatch = useAppDispatch();
+  const { pathname } = useLocation();
+  const isCheckoutPage = pathname === '/checkout';
 
   const handleOpenCart = () => {
     dispatch(toggleCart());
@@ -73,11 +75,13 @@ const Header = () => {
           </ul>
         </nav>
         <div className="flex gap-4 items-center min-w-0 md:ml-auto">
-          <SearchBar
-            id="search-desktop"
-            placeholder="Search products"
-            className="hidden lg:flex w-75"
-          />
+          {!isCheckoutPage && (
+            <SearchBar
+              id="search-desktop"
+              placeholder="Search products"
+              className="hidden lg:flex w-75"
+            />
+          )}
 
           <div className="flex gap-2 shrink-0">
             <button
@@ -92,24 +96,26 @@ const Header = () => {
                 <Sun aria-hidden className="size-5 mx-auto" />
               )}
             </button>
-            <button
-              aria-label={`Open cart, ${cartCount} ${cartCount === 1 ? 'item' : 'items'}`}
-              className={`${iconClasses} relative`}
-              type="button"
-              onClick={handleOpenCart}
-            >
-              <ShoppingCart aria-hidden className="size-5 mx-auto" />
+            {!isCheckoutPage && (
+              <button
+                aria-label={`Open cart, ${cartCount} ${cartCount === 1 ? 'item' : 'items'}`}
+                className={`${iconClasses} relative`}
+                type="button"
+                onClick={handleOpenCart}
+              >
+                <ShoppingCart aria-hidden className="size-5 mx-auto" />
 
-              {cartCount > 0 && (
-                <span
-                  key={cartCount}
-                  aria-hidden
-                  className="motion-safe:animate-pop flex items-center justify-center text-xs absolute font-semibold -top-2 -right-2 min-w-5 h-5 px-1 rounded-full text-on-accent bg-accent"
-                >
-                  {cartCount}
-                </span>
-              )}
-            </button>
+                {cartCount > 0 && (
+                  <span
+                    key={cartCount}
+                    aria-hidden
+                    className="motion-safe:animate-pop flex items-center justify-center text-xs absolute font-semibold -top-2 -right-2 min-w-5 h-5 px-1 rounded-full text-on-accent bg-accent"
+                  >
+                    {cartCount}
+                  </span>
+                )}
+              </button>
+            )}
           </div>
         </div>
       </header>
