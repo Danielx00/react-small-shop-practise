@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import { useAppSelector, useAppDispatch } from '../../../store/cart/hooks';
 import { Minus, Plus } from 'lucide-react';
 import { formatPrice } from '../../../utils/formatPrice';
@@ -16,6 +17,7 @@ const CheckoutCartDetails = () => {
   const cart = useAppSelector(state => state.cart);
   const totalPrice = useAppSelector(selectCartTotal);
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
 
   const handleAddItemQuantity = (id: number) => {
     dispatch(increaseItemQuantity(id));
@@ -27,6 +29,11 @@ const CheckoutCartDetails = () => {
 
   const handleKeepShopping = () => {
     dispatch(toggleCart());
+  };
+
+  const handleContinueToCheckout = () => {
+    dispatch(toggleCart());
+    navigate('/checkout');
   };
 
   if (!cart.items.length) {
@@ -83,7 +90,7 @@ const CheckoutCartDetails = () => {
       </div>
       <p className="text-xs text-subtle px-2">Delivery and payment are chosen in the next step</p>
       <div className="mt-auto">
-        <Button className="w-full mt-4 block">Continue to checkout</Button>
+        <Button className="w-full mt-4 block" onClick={handleContinueToCheckout}>Continue to checkout</Button>
         <Button variant="secondary" className="w-full mt-4 block" onClick={handleKeepShopping}>
           Keep shopping
         </Button>
