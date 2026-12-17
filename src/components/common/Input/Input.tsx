@@ -12,7 +12,7 @@ const autofillClasses =
   '[&:-webkit-autofill]:shadow-[inset_0_0_0_1000px_var(--input-bg)] [&:-webkit-autofill]:[-webkit-text-fill-color:var(--text)] [&:-webkit-autofill]:caret-content';
 
 const baseClasses =
-  'w-full rounded-lg border border-field bg-field-bg px-4 py-3 text-content placeholder:text-subtle transition-[border-color,box-shadow] duration-200 ease-out hover:border-content focus:outline-none focus-visible:border-accent focus-visible:ring-1 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:border-field';
+  'w-full rounded-lg border border-line bg-field-bg px-4 py-3 text-content placeholder:text-subtle transition-[border-color,box-shadow] duration-200 ease-out hover:border-subtle focus:outline-none focus-visible:border-accent focus-visible:ring-1 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:border-field';
 
 const Input = ({
   type = 'text',
@@ -33,7 +33,7 @@ const Input = ({
 
   return (
     <div className={twMerge('flex flex-col gap-2', wrapperClassName)}>
-      <label htmlFor={inputId} className="font-medium text-content">
+      <label htmlFor={inputId} className="font-medium text-content text-sm">
         {label}
         {required && (
           <span aria-hidden="true" className="ml-0.5 text-danger">
@@ -58,7 +58,7 @@ const Input = ({
       />
 
       {error && (
-        <p id={errorId} role="alert" className="text-danger">
+        <p id={errorId} role="alert" className="text-danger text-xs font-medium">
           {error}
         </p>
       )}
