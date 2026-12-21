@@ -1,17 +1,18 @@
 import Button from '../../../components/common/Button/Button';
-import { useAppSelector, useAppDispatch } from '../../../store/cart/hooks';
+import { useAppSelector } from '../../../store/cart/hooks';
 import { formatPrice } from '../../../utils/formatPrice';
-import { selectCartTotal, toggleCart } from '../../../store/cart/cart-slice';
+import { selectCartTotal } from '../../../store/cart/cart-slice';
+import { useNavigate } from 'react-router-dom';
 
 const CartDetails = () => {
-  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
   let content: React.ReactNode | null = null;
   const items = useAppSelector(state => state.cart.items);
   const totalPrice = useAppSelector(selectCartTotal);
   const shopCurrency = useAppSelector(state => state.cart.currency);
 
-  const handleOpenCheckoutCart = () => {
-    dispatch(toggleCart());
+  const handleCheckout = () => {
+    navigate('/checkout');
   };
 
   if (items.length > 0) {
@@ -40,7 +41,7 @@ const CartDetails = () => {
             {formatPrice(totalPrice, shopCurrency)}
           </span>
         </div>
-        <Button onClick={handleOpenCheckoutCart} className="w-full mt-3">
+        <Button onClick={handleCheckout} className="w-full mt-3">
           Checkout
         </Button>
       </>

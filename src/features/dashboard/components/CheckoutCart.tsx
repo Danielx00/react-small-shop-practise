@@ -27,7 +27,7 @@ const CheckoutCart = () => {
               <X aria-hidden="true" />
             </button>
           </div>
-          <CheckoutCartDetails />
+          <CheckoutCartDetails isCheckoutPage={false} />
         </Modal>
       )}
     </AnimatePresence>
