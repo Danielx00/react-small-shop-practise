@@ -48,7 +48,9 @@ export const checkoutSchema = yup.object({
       const pattern = POSTAL_CODE_PATTERNS[this.parent.country] ?? GENERIC_POSTAL_CODE_PATTERN;
       return !value || pattern.test(value);
     }),
-//   country: yup.string().required('Country is required'),
+  country: yup.string().required('Country is required'),
+  shippingMethod: yup.string().required('Choose a shipping method'),
+  paymentMethod: yup.string().required('Choose a payment method'),
 });
 
 export type CheckoutFormValues = yup.InferType<typeof checkoutSchema>;
