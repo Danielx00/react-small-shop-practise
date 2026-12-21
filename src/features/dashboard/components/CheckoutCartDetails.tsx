@@ -83,6 +83,15 @@ const CheckoutCartDetails = ({ isCheckoutPage = false, additionalCosts }: Props)
     </>
   );
 
+  const deliveryBlock = isCheckoutPage ? (
+    <div className="flex items-center justify-between px-2 mt-2">
+      <p className="text-sm text-subtle">Delivery</p>
+      <span className="text-sm text-content">
+        {formatPrice(additionalCosts ?? 0, cart.currency)}
+      </span>
+    </div>
+  ) : null;
+
   if (!cart.items.length) {
     return (
       <p className="text-sm font-medium text-content mt-10 text-center">
@@ -113,13 +122,10 @@ const CheckoutCartDetails = ({ isCheckoutPage = false, additionalCosts }: Props)
         ))}
       </ul>
       <div className="border text-line mt-4"></div>
+      {deliveryBlock}
       <div className="flex justify-between mt-3 px-2">
-        <p className="text-content text-lg font-bold">
-          {totalLabel}
-        </p>
-        <p className="text-content text-lg font-bold">
-          {formatPrice(grandTotal, cart.currency)}
-        </p>
+        <p className="text-content text-lg font-bold">{totalLabel}</p>
+        <p className="text-content text-lg font-bold">{formatPrice(grandTotal, cart.currency)}</p>
       </div>
       {cartActions}
     </>
