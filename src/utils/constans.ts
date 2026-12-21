@@ -1,4 +1,5 @@
 import type { Category } from '../types/Category/category.types';
+import { PAYMENT_METHOD, SHIPPING_METHOD } from '../types/Checkout/checkout.types';
 import type { Product } from '../types/Products/products.types';
 
 const MENS: Category = { id: 'mens-clothing', text: "Men's clothing" };
@@ -151,7 +152,6 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
-
 export const COUNTRIES = [
   { value: 'PL', label: 'Poland' },
   { value: 'DE', label: 'Germany' },
@@ -159,4 +159,30 @@ export const COUNTRIES = [
   { value: 'ES', label: 'Spain' },
   { value: 'IT', label: 'Italy' },
   { value: 'GB', label: 'United Kingdom' },
+];
+
+export const SHIPPING_METHODS = [
+  { value: SHIPPING_METHOD.COURIER, label: 'Courier', description: 'To your door', price: 8 },
+  {
+    value: SHIPPING_METHOD.LOCKER,
+    label: 'Parcel locker',
+    description: 'Collect from a locker near you',
+    price: 5,
+  },
+  {
+    value: SHIPPING_METHOD.STORE,
+    label: 'Pick up in store',
+    description: 'Collect from the store',
+    price: 0,
+  },
+];
+
+export const PAYMENT_METHODS = [
+  { value: PAYMENT_METHOD.CARD, label: 'Card', description: 'Visa, Mastercard' },
+  { value: PAYMENT_METHOD.BLIK, label: 'BLIK', description: 'Code from your banking app' },
+  {
+    value: PAYMENT_METHOD.CASH_ON_DELIVERY,
+    label: 'Cash on delivery',
+    description: 'Pay the courier',
+  },
 ];
