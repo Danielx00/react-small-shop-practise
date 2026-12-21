@@ -1,4 +1,4 @@
-import { useForm, type SubmitHandler } from 'react-hook-form';
+import { useForm, useWatch, type SubmitHandler } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import Input from '../../components/common/Input/Input';
 import StepHeading from './StepHeading';
@@ -18,6 +18,7 @@ import RadioCard from '../../components/common/RadioCard/RadioCard';
 import { COUNTRIES, SHIPPING_METHODS, PAYMENT_METHODS } from '../../utils/constans';
 import { formatPrice } from '../../utils/formatPrice';
 import Button from '../../components/common/Button/Button';
+import CheckoutCartDetails from '../dashboard/components/CheckoutCartDetails';
 type Props = {
   onSubmit: SubmitHandler<CheckoutFormValues>;
 };
@@ -26,11 +27,16 @@ const CheckoutForm = ({ onSubmit }: Props) => {
   const {
     register,
     handleSubmit,
+    control,
     formState: { errors },
   } = useForm<CheckoutFormValues>({
     resolver: yupResolver(checkoutSchema),
-    defaultValues: { paymentMethod: 'card' },
+    defaultValues: { paymentMethod: 'CARD' },
   });
+
+  const shippingMethod = useWatch({ control, name: 'shippingMethod' });
+  const additionalCosts =
+    SHIPPING_METHODS.find(method => method.value === shippingMethod)?.price ?? 0;
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate>
@@ -159,6 +165,11 @@ const CheckoutForm = ({ onSubmit }: Props) => {
             {errors.paymentMethod.message}
           </p>
         )}
+      </StepCard>
+      <StepCard className="mt-4">
+        <StepHeading step={4} title="Order summary" className="mb-4" />
+
+        <CheckoutCartDetails isCheckoutPage additionalCosts={additionalCosts} />
       </StepCard>
       <Button type="submit">Save</Button>
     </form>
