@@ -150,3 +150,13 @@ export const PRODUCTS: Product[] = [
     image: `${IMG}/61pHAEJ4NML._AC_UX679_t.png`,
   },
 ];
+
+
+export const COUNTRIES = [
+  { value: 'PL', label: 'Poland' },
+  { value: 'DE', label: 'Germany' },
+  { value: 'FR', label: 'France' },
+  { value: 'ES', label: 'Spain' },
+  { value: 'IT', label: 'Italy' },
+  { value: 'GB', label: 'United Kingdom' },
+];
