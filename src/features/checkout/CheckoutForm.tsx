@@ -19,6 +19,7 @@ import { COUNTRIES, SHIPPING_METHODS, PAYMENT_METHODS } from '../../utils/consta
 import { formatPrice } from '../../utils/formatPrice';
 import Button from '../../components/common/Button/Button';
 import CheckoutCartDetails from '../dashboard/components/CheckoutCartDetails';
+import { PAYMENT_METHOD } from '../../types/Checkout/checkout.types';
 type Props = {
   onSubmit: SubmitHandler<CheckoutFormValues>;
 };
@@ -31,7 +32,7 @@ const CheckoutForm = ({ onSubmit }: Props) => {
     formState: { errors },
   } = useForm<CheckoutFormValues>({
     resolver: yupResolver(checkoutSchema),
-    defaultValues: { paymentMethod: 'CARD' },
+    defaultValues: { paymentMethod: PAYMENT_METHOD.CARD },
   });
 
   const shippingMethod = useWatch({ control, name: 'shippingMethod' });
