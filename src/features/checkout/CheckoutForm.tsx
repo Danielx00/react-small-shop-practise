@@ -13,7 +13,11 @@ import {
   type CheckoutFormValues,
 } from '../../schemas/Checkout/checkout-form.schema';
 import StepCard from './StepCard';
-
+import Select from '../../components/common/Select/Select';
+import RadioCard from '../../components/common/RadioCard/RadioCard';
+import { COUNTRIES, SHIPPING_METHODS, PAYMENT_METHODS } from '../../utils/constans';
+import { formatPrice } from '../../utils/formatPrice';
+import Button from '../../components/common/Button/Button';
 type Props = {
   onSubmit: SubmitHandler<CheckoutFormValues>;
 };
@@ -25,13 +29,14 @@ const CheckoutForm = ({ onSubmit }: Props) => {
     formState: { errors },
   } = useForm<CheckoutFormValues>({
     resolver: yupResolver(checkoutSchema),
+    defaultValues: { paymentMethod: 'card' },
   });
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate>
       <StepCard className="mb-4">
         <StepHeading step={1} title="Contact" className="mb-4" />
-        <div className='md:grid md:grid-cols-2 md:gap-4'>
+        <div className="md:grid md:grid-cols-2 md:gap-4">
           <Input
             label="Email"
             type="email"
@@ -103,8 +108,59 @@ const CheckoutForm = ({ onSubmit }: Props) => {
             error={errors.postalCode?.message}
             {...register('postalCode')}
           />
+          <Select
+            label="Country"
+            autoComplete="country"
+            required
+            items={COUNTRIES}
+            defaultValue="PL"
+            wrapperClassName="col-span-2"
+            {...register('country')}
+          />
         </div>
       </StepCard>
+
+      <StepCard className="mt-4">
+        <StepHeading step={3} title="Shipping method" className="mb-4" />
+        <div className="flex flex-col gap-3">
+          {SHIPPING_METHODS.map(({ value, label, description, price }) => (
+            <RadioCard
+              key={value}
+              value={value}
+              label={label}
+              description={description}
+              price={price === 0 ? 'Free' : `${formatPrice(price)}`}
+              {...register('shippingMethod')}
+            />
+          ))}
+        </div>
+        {errors.shippingMethod && (
+          <p role="alert" className="mt-2 text-danger text-xs font-medium">
+            {errors.shippingMethod.message}
+          </p>
+        )}
+      </StepCard>
+
+      <StepCard className="mt-4">
+        <StepHeading step={4} title="Payment" className="mb-4" />
+        <div className="flex flex-col gap-3">
+          {PAYMENT_METHODS.map(({ value, label, description }) => (
+            <RadioCard
+              key={value}
+              value={value}
+              label={label}
+              description={description}
+              {...register('paymentMethod')}
+            />
+          ))}
+        </div>
+        {errors.paymentMethod && (
+          <p role="alert" className="mt-2 text-danger text-xs font-medium">
+            {errors.paymentMethod.message}
+          </p>
+        )}
+      </StepCard>
+      <Button type="submit">Save</Button>
     </form>
   );
 };
