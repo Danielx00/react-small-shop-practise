@@ -8,7 +8,7 @@ const RootLayout = () => {
     <ThemeContextProvider>
       <div className="flex min-h-screen flex-col">
         <Header />
-        <main className="mx-4 md:mx-8 lg:mx-20 flex flex-1 flex-col">
+        <main className="px-4 md:px-8 mx-auto w-full max-w-360 flex flex-1 flex-col">
           <CheckoutCart />
           <Outlet />
         </main>

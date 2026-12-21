@@ -48,74 +48,76 @@ const Header = () => {
   };
   return (
     <>
-      <header className="p-4 sticky top-0 z-50 flex items-center justify-between bg-surface border-b border-line md:py-4.5 md:px-8 md:justify-start gap-8 lg:px-20 lg:gap-10">
-        <Link to="/" className="flex items-center shrink-0">
-          <img
-            className="mr-2 w-8 h-8 md:w-9 md:h-8 object-cover cursor-pointer"
-            alt="Logo"
-            src={appLogo}
-          />
-          <p className="text-2xl md:text-3xl text-content font-medium">Mini Shop</p>
-        </Link>
-        <nav className="hidden md:block shrink-0">
-          <ul className="flex items-center gap-6 text-lg">
-            {routes.map(item => (
-              <li key={item.name}>
-                <NavLink
-                  to={item.to}
-                  end={item.end}
-                  className={({ isActive }) =>
-                    isActive ? activeItemClasses : defaultNavItemClasses
-                  }
-                >
-                  {item.name}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="flex gap-4 items-center min-w-0 md:ml-auto">
-          {!isCheckoutPage && (
-            <SearchBar
-              id="search-desktop"
-              placeholder="Search products"
-              className="hidden lg:flex w-75"
+      <header className="sticky top-0 z-50 bg-surface border-b border-line">
+        <div className="mx-auto flex w-full max-w-360 items-center justify-between gap-8 p-4 md:justify-start md:px-8 md:py-4.5 lg:gap-10">
+          <Link to="/" className="flex items-center shrink-0">
+            <img
+              className="mr-2 w-8 h-8 md:w-9 md:h-8 object-cover cursor-pointer"
+              alt="Logo"
+              src={appLogo}
             />
-          )}
-
-          <div className="flex gap-2 shrink-0">
-            <button
-              className={iconClasses}
-              onClick={toggleTheme}
-              type="button"
-              aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
-            >
-              {theme === 'light' ? (
-                <Moon aria-hidden className="size-5 mx-auto" />
-              ) : (
-                <Sun aria-hidden className="size-5 mx-auto" />
-              )}
-            </button>
-            {!isCheckoutPage && (
-              <button
-                aria-label={`Open cart, ${cartCount} ${cartCount === 1 ? 'item' : 'items'}`}
-                className={`${iconClasses} relative`}
-                type="button"
-                onClick={handleOpenCart}
-              >
-                <ShoppingCart aria-hidden className="size-5 mx-auto" />
-
-                {cartCount > 0 && (
-                  <span
-                    key={cartCount}
-                    aria-hidden
-                    className="motion-safe:animate-pop flex items-center justify-center text-xs absolute font-semibold -top-2 -right-2 min-w-5 h-5 px-1 rounded-full text-on-accent bg-accent"
+            <p className="text-2xl md:text-3xl text-content font-medium">Mini Shop</p>
+          </Link>
+          <nav className="hidden md:block shrink-0">
+            <ul className="flex items-center gap-6 text-lg">
+              {routes.map(item => (
+                <li key={item.name}>
+                  <NavLink
+                    to={item.to}
+                    end={item.end}
+                    className={({ isActive }) =>
+                      isActive ? activeItemClasses : defaultNavItemClasses
+                    }
                   >
-                    {cartCount}
-                  </span>
+                    {item.name}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="flex gap-4 items-center min-w-0 md:ml-auto">
+            {!isCheckoutPage && (
+              <SearchBar
+                id="search-desktop"
+                placeholder="Search products"
+                className="hidden lg:flex w-75"
+              />
+            )}
+
+            <div className="flex gap-2 shrink-0">
+              <button
+                className={iconClasses}
+                onClick={toggleTheme}
+                type="button"
+                aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
+              >
+                {theme === 'light' ? (
+                  <Moon aria-hidden className="size-5 mx-auto" />
+                ) : (
+                  <Sun aria-hidden className="size-5 mx-auto" />
                 )}
               </button>
-            )}
+              {!isCheckoutPage && (
+                <button
+                  aria-label={`Open cart, ${cartCount} ${cartCount === 1 ? 'item' : 'items'}`}
+                  className={`${iconClasses} relative`}
+                  type="button"
+                  onClick={handleOpenCart}
+                >
+                  <ShoppingCart aria-hidden className="size-5 mx-auto" />
+
+                  {cartCount > 0 && (
+                    <span
+                      key={cartCount}
+                      aria-hidden
+                      className="motion-safe:animate-pop flex items-center justify-center text-xs absolute font-semibold -top-2 -right-2 min-w-5 h-5 px-1 rounded-full text-on-accent bg-accent"
+                    >
+                      {cartCount}
+                    </span>
+                  )}
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </header>
