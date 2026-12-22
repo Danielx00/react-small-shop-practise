@@ -1,37 +1,27 @@
-import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { createBrowserRouter, RouterProvider } from 'react-router';
 import RootLayout from './layouts/Root';
 import ErrorPage from './pages/Error/Error';
 import HomePage from './pages/Home/Home';
-import AccountPage from './pages/Account/Account';
-import CheckoutPage from './pages/Checkout/Checkout';
+
 const router = createBrowserRouter([
   {
     path: '/',
-    element: <RootLayout />,
-    errorElement: <ErrorPage />,
+    Component: RootLayout,
+    ErrorBoundary: ErrorPage,
     children: [
+      { index: true, Component: HomePage },
       {
-        index: true,
-        element: <HomePage />,
-      },
-
-      {
-        path: '/account',
-        element: <AccountPage />,
+        path: 'account',
+        lazy: async () => ({ Component: (await import('./pages/Account/Account')).default }),
       },
       {
-        path: '/checkout',
-        element: <CheckoutPage />,
+        path: 'checkout',
+        lazy: async () => ({ Component: (await import('./pages/Checkout/Checkout')).default }),
       },
     ],
   },
 ]);
-function App() {
-  return (
-    <>
-      <RouterProvider router={router}></RouterProvider>
-    </>
-  );
-}
+
+const App = () => <RouterProvider router={router} />;
 
 export default App;
