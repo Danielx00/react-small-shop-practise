@@ -1,58 +1,47 @@
+import { useNavigate } from 'react-router';
 import Button from '../../../components/common/Button/Button';
-import { useAppSelector } from '../../../store/cart/hooks';
+import { useAppSelector } from '../../../store/hooks';
+import { selectCartItems, selectCartTotal } from '../../../store/cart/cart-slice';
 import { formatPrice } from '../../../utils/formatPrice';
-import { selectCartTotal } from '../../../store/cart/cart-slice';
-import { useNavigate } from 'react-router-dom';
+import { lineTotal } from '../../../utils/money';
+import EmptyCart from './EmptyCart';
 
-const CartDetails = () => {
+const CartSidebar = () => {
   const navigate = useNavigate();
-  let content: React.ReactNode | null = null;
-  const items = useAppSelector(state => state.cart.items);
+  const items = useAppSelector(selectCartItems);
   const totalPrice = useAppSelector(selectCartTotal);
-  const shopCurrency = useAppSelector(state => state.cart.currency);
 
-  const handleCheckout = () => {
-    navigate('/checkout');
-  };
+  if (items.length === 0) {
+    return <EmptyCart className="text-xs font-semibold" />;
+  }
 
-  if (items.length > 0) {
-    content = (
-      <>
-        <ul aria-label="Shopping cart list" className="overflow-y-auto scrollbar-thumb-subtle">
-          {items?.map(item => (
-            <li className="mb-2 last:mb-3 pr-1" key={item.id}>
-              <span className="flex items-center justify-between gap-4">
-                <span className="text-muted text-sm line-clamp-1 ">
-                  {' '}
-                  <span className="text-xs font-bold text-subtle pr-2">{item.quantity}x</span>
-                  {item.name}
-                </span>
-                <span className="text-content font-semibold text-sm">
-                  {formatPrice(item.totalPrice, shopCurrency)}
-                </span>
+  return (
+    <>
+      <ul aria-label="Shopping cart list" className="overflow-y-auto scrollbar-thumb-subtle">
+        {items.map(item => (
+          <li className="mb-2 last:mb-3 pr-1" key={item.id}>
+            <span className="flex items-center justify-between gap-4">
+              <span className="text-muted text-sm line-clamp-1">
+                <span className="text-xs font-bold text-subtle pr-2">{item.quantity}x</span>
+                {item.name}
               </span>
-            </li>
-          ))}
-        </ul>
-        <div className="border-b border-line mb-3"></div>
-        <div className="flex items-center justify-between">
-          <span className="text-content text-xl font-bold">Total</span>
-          <span className="text-content text-xl font-bold">
-            {formatPrice(totalPrice, shopCurrency)}
-          </span>
-        </div>
-        <Button onClick={handleCheckout} className="w-full mt-3">
-          Checkout
-        </Button>
-      </>
-    );
-  }
-  if (!items.length) {
-    content = (
-      <p className="text-xs font-semibold text-center">You have no items in your shopping bag</p>
-    );
-  }
-  return content;
+              <span className="text-content font-semibold text-sm">
+                {formatPrice(lineTotal(item.price, item.quantity))}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <hr className="border-line mb-3" />
+      <div className="flex items-center justify-between">
+        <span className="text-content text-xl font-bold">Total</span>
+        <span className="text-content text-xl font-bold">{formatPrice(totalPrice)}</span>
+      </div>
+      <Button onClick={() => void navigate('/checkout')} className="w-full mt-3">
+        Checkout
+      </Button>
+    </>
+  );
 };
 
-export default CartDetails;
+export default CartSidebar;
