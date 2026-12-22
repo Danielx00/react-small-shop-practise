@@ -7,7 +7,7 @@ interface Props {
 const CardSkeleton = ({ className = '' }: Props) => {
   return (
     <li className={className} aria-hidden="true">
-      <Card as="div" className="overflow-hidden animate-pulse">
+      <Card as="div" className="overflow-hidden motion-safe:animate-pulse">
         <div className="aspect-square max-h-52 sm:max-h-none lg:aspect-4/3 w-full p-2">
           <div className="h-full w-full rounded-lg bg-line" />
         </div>
