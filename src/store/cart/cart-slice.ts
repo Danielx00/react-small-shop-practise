@@ -1,68 +1,71 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import type { CartState } from '../../types/Cart/cart.types';
+import type { CartItem, CartState } from '../../types/Cart/cart.types';
 import type { Product } from '../../types/Products/products.types';
 import type { RootState } from '../index';
+import { fromCents, toCents } from '../../utils/money';
 
-const initialState: CartState = {
-  items: [],
-  totalQuantity: 0,
-  currency: 'USD',
+export const createInitialCartState = (items: CartItem[] = []): CartState => ({
+  items,
   isOpen: false,
-};
+});
 
 const cartSlice = createSlice({
   name: 'cart',
-  initialState,
+  initialState: createInitialCartState(),
   reducers: {
     addItemToCart(state, action: PayloadAction<Product>) {
-      const newItem = action.payload;
-      const existingItem = state.items.find(item => item.id === newItem.id);
-      state.totalQuantity++;
+      const { id, name, price, image } = action.payload;
+      const existingItem = state.items.find(item => item.id === id);
 
-      if (!existingItem) {
-        state.items.push({
-          id: newItem.id,
-          name: newItem.name,
-          totalPrice: newItem.price,
-          quantity: 1,
-          price: newItem.price,
-          image: newItem.image,
-        });
-      } else {
+      if (existingItem) {
         existingItem.quantity++;
-        existingItem.totalPrice += newItem.price;
+      } else {
+        state.items.push({ id, name, price, image, quantity: 1 });
       }
-    },
-    toggleCart(state) {
-      state.isOpen = !state.isOpen;
     },
     increaseItemQuantity(state, action: PayloadAction<number>) {
       const cartItem = state.items.find(item => item.id === action.payload);
-      if (cartItem) {
-        cartItem.quantity++;
-        state.totalQuantity++;
-        cartItem.totalPrice += cartItem.price;
-      }
+      if (cartItem) cartItem.quantity++;
     },
     decreaseItemQuantity(state, action: PayloadAction<number>) {
       const cartItem = state.items.find(item => item.id === action.payload);
-      if (cartItem) {
-        state.totalQuantity--;
-        if (cartItem.quantity > 1) {
-          cartItem.quantity--;
-          cartItem.totalPrice -= cartItem.price;
-        } else {
-          state.items = state.items.filter(item => item.id !== action.payload);
-        }
+      if (!cartItem) return;
+
+      if (cartItem.quantity > 1) {
+        cartItem.quantity--;
+      } else {
+        state.items = state.items.filter(item => item.id !== action.payload);
       }
+    },
+    clearCart(state) {
+      state.items = [];
+    },
+    openCart(state) {
+      state.isOpen = true;
+    },
+    closeCart(state) {
+      state.isOpen = false;
     },
   },
 });
 
-export const { addItemToCart, toggleCart, increaseItemQuantity, decreaseItemQuantity } =
-  cartSlice.actions;
+export const {
+  addItemToCart,
+  increaseItemQuantity,
+  decreaseItemQuantity,
+  clearCart,
+  openCart,
+  closeCart,
+} = cartSlice.actions;
+
+export const selectCartItems = (state: RootState) => state.cart.items;
+
+export const selectIsCartOpen = (state: RootState) => state.cart.isOpen;
+
+export const selectCartCount = (state: RootState) =>
+  state.cart.items.reduce((count, item) => count + item.quantity, 0);
 
 export const selectCartTotal = (state: RootState) =>
-  state.cart.items.reduce((sum, item) => sum + item.totalPrice, 0);
+  fromCents(state.cart.items.reduce((sum, item) => sum + toCents(item.price) * item.quantity, 0));
 
 export default cartSlice.reducer;
