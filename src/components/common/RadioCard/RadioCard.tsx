@@ -25,7 +25,7 @@ const RadioCard = ({
     <label
       htmlFor={radioId}
       className={twMerge(
-        'flex cursor-pointer items-center gap-4 rounded-lg border border-line bg-field-bg px-4 py-3 transition-[border-color,box-shadow] duration-200 ease-out hover:border-subtle has-checked:border-accent has-checked:bg-accent/5 has-checked:ring-1 has-checked:ring-accent has-focus-visible:border-accent has-focus-visible:ring-1 has-focus-visible:ring-accent has-disabled:cursor-not-allowed has-disabled:opacity-60 has-disabled:hover:border-line',
+        'flex cursor-pointer items-center gap-4 rounded-lg border border-field bg-field-bg px-4 py-3 transition-[border-color,box-shadow] duration-200 ease-out hover:border-muted has-checked:border-accent-line has-checked:bg-accent-line/5 has-checked:ring-1 has-checked:ring-accent-line has-focus-visible:border-accent-line has-focus-visible:ring-1 has-focus-visible:ring-accent-line has-disabled:cursor-not-allowed has-disabled:opacity-60 has-disabled:hover:border-field',
         wrapperClassName
       )}
     >
@@ -34,7 +34,7 @@ const RadioCard = ({
         id={radioId}
         type="radio"
         className={twMerge(
-          'size-6 shrink-0 cursor-[inherit] appearance-none rounded-full border-2 border-subtle bg-field-bg transition-[border-color,box-shadow] duration-200 ease-out focus:outline-none checked:border-accent checked:shadow-[inset_0_0_0_4px_var(--color-field-bg,white)] checked:bg-accent',
+          'size-6 shrink-0 cursor-[inherit] appearance-none rounded-full border-2 border-subtle bg-field-bg transition-[border-color,box-shadow] duration-200 ease-out focus:outline-none checked:border-accent-line checked:shadow-[inset_0_0_0_4px_var(--color-field-bg,white)] checked:bg-accent-line',
           className
         )}
       />

@@ -1,47 +1,59 @@
+import { useId, type ChangeEvent } from 'react';
 import { useForm, useWatch, type SubmitHandler } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import Input from '../../components/common/Input/Input';
-import StepHeading from './StepHeading';
+import Input from '../../../components/common/Input/Input';
+import Select from '../../../components/common/Select/Select';
+import RadioCard from '../../../components/common/RadioCard/RadioCard';
+import Button from '../../../components/common/Button/Button';
 import {
-  PHONE_LENGTH,
   NAME_LENGTH,
   LAST_NAME_LENGTH,
   STREET_LENGTH,
   CITY_LENGTH,
   POSTAL_CODE_LENGTH,
   checkoutSchema,
+  normalizePhone,
   type CheckoutFormValues,
-} from '../../schemas/Checkout/checkout-form.schema';
+} from '../../../schemas/Checkout/checkout-form.schema';
+import {
+  COUNTRIES,
+  DEFAULT_COUNTRY,
+  PAYMENT_METHODS,
+  SHIPPING_METHODS,
+  getShippingPrice,
+} from '../checkout-options';
+import { formatPrice } from '../../../utils/formatPrice';
+import { PAYMENT_METHOD } from '../../../types/Checkout/checkout.types';
 import StepCard from './StepCard';
-import Select from '../../components/common/Select/Select';
-import RadioCard from '../../components/common/RadioCard/RadioCard';
-import { COUNTRIES, SHIPPING_METHODS, PAYMENT_METHODS } from '../../utils/constans';
-import { formatPrice } from '../../utils/formatPrice';
-import Button from '../../components/common/Button/Button';
-import CheckoutCartDetails from '../dashboard/components/CheckoutCartDetails';
-import { PAYMENT_METHOD } from '../../types/Checkout/checkout.types';
+import StepHeading from './StepHeading';
+import OrderSummary from './OrderSummary';
+
 type Props = {
   onSubmit: SubmitHandler<CheckoutFormValues>;
 };
+
+const errorClasses = 'mt-2 text-danger text-xs font-medium';
 
 const CheckoutForm = ({ onSubmit }: Props) => {
   const {
     register,
     handleSubmit,
     control,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<CheckoutFormValues>({
     resolver: yupResolver(checkoutSchema),
-    defaultValues: { paymentMethod: PAYMENT_METHOD.CARD },
+    defaultValues: { country: DEFAULT_COUNTRY, paymentMethod: PAYMENT_METHOD.CARD },
   });
 
+  const shippingErrorId = useId();
+  const paymentErrorId = useId();
+
   const shippingMethod = useWatch({ control, name: 'shippingMethod' });
-  const additionalCosts =
-    SHIPPING_METHODS.find(method => method.value === shippingMethod)?.price ?? 0;
+  const deliveryCost = getShippingPrice(shippingMethod);
 
   return (
     <form
-      onSubmit={handleSubmit(onSubmit)}
+      onSubmit={event => void handleSubmit(onSubmit)(event)}
       noValidate
       className="md:grid md:grid-cols-2 gap-10 lg:grid-cols-3"
     >
@@ -61,13 +73,12 @@ const CheckoutForm = ({ onSubmit }: Props) => {
             <Input
               label="Phone (Optional)"
               type="tel"
-              inputMode="numeric"
+              inputMode="tel"
               autoComplete="tel"
-              maxLength={PHONE_LENGTH}
               error={errors.phone?.message}
               {...register('phone', {
-                onChange: e => {
-                  e.target.value = e.target.value.replace(/\D/g, '').slice(0, PHONE_LENGTH);
+                onChange: (e: ChangeEvent<HTMLInputElement>) => {
+                  e.target.value = normalizePhone(e.target.value);
                 },
               })}
             />
@@ -96,7 +107,7 @@ const CheckoutForm = ({ onSubmit }: Props) => {
           </div>
           <Input
             label="Street and number"
-            autoComplete="street-address"
+            autoComplete="address-line1"
             required
             wrapperClassName="mb-4"
             maxLength={STREET_LENGTH}
@@ -125,7 +136,6 @@ const CheckoutForm = ({ onSubmit }: Props) => {
               autoComplete="country"
               required
               items={COUNTRIES}
-              defaultValue="PL"
               wrapperClassName="col-span-2"
               {...register('country')}
             />
@@ -133,52 +143,66 @@ const CheckoutForm = ({ onSubmit }: Props) => {
         </StepCard>
 
         <StepCard className="mt-4">
-          <StepHeading step={3} title="Shipping method" className="mb-4" />
-          <div className="flex flex-col gap-3">
-            {SHIPPING_METHODS.map(({ value, label, description, price }) => (
-              <RadioCard
-                key={value}
-                value={value}
-                label={label}
-                description={description}
-                price={price === 0 ? 'Free' : `${formatPrice(price)}`}
-                {...register('shippingMethod')}
-              />
-            ))}
-          </div>
-          {errors.shippingMethod && (
-            <p role="alert" className="mt-2 text-danger text-xs font-medium">
-              {errors.shippingMethod.message}
-            </p>
-          )}
+          <fieldset
+            aria-describedby={errors.shippingMethod ? shippingErrorId : undefined}
+            className="min-w-0"
+          >
+            <legend className="w-full">
+              <StepHeading step={3} title="Shipping method" className="mb-4" />
+            </legend>
+            <div className="flex flex-col gap-3">
+              {SHIPPING_METHODS.map(({ value, label, description, price }) => (
+                <RadioCard
+                  key={value}
+                  value={value}
+                  label={label}
+                  description={description}
+                  price={price === 0 ? 'Free' : formatPrice(price)}
+                  aria-invalid={errors.shippingMethod ? true : undefined}
+                  {...register('shippingMethod')}
+                />
+              ))}
+            </div>
+            {errors.shippingMethod && (
+              <p id={shippingErrorId} className={errorClasses}>
+                {errors.shippingMethod.message}
+              </p>
+            )}
+          </fieldset>
         </StepCard>
 
         <StepCard className="mt-4">
-          <StepHeading step={4} title="Payment" className="mb-4" />
-          <div className="flex flex-col gap-3">
-            {PAYMENT_METHODS.map(({ value, label, description }) => (
-              <RadioCard
-                key={value}
-                value={value}
-                label={label}
-                description={description}
-                {...register('paymentMethod')}
-              />
-            ))}
-          </div>
-          {errors.paymentMethod && (
-            <p role="alert" className="mt-2 text-danger text-xs font-medium">
-              {errors.paymentMethod.message}
-            </p>
-          )}
+          <fieldset
+            aria-describedby={errors.paymentMethod ? paymentErrorId : undefined}
+            className="min-w-0"
+          >
+            <legend className="w-full">
+              <StepHeading step={4} title="Payment" className="mb-4" />
+            </legend>
+            <div className="flex flex-col gap-3">
+              {PAYMENT_METHODS.map(({ value, label, description }) => (
+                <RadioCard
+                  key={value}
+                  value={value}
+                  label={label}
+                  description={description}
+                  {...register('paymentMethod')}
+                />
+              ))}
+            </div>
+            {errors.paymentMethod && (
+              <p id={paymentErrorId} className={errorClasses}>
+                {errors.paymentMethod.message}
+              </p>
+            )}
+          </fieldset>
         </StepCard>
       </div>
       <div className="md:sticky md:top-28 md:self-start">
         <StepCard className="mt-4 md:mt-0">
           <StepHeading title="Order summary" className="mb-4" />
-
-          <CheckoutCartDetails isCheckoutPage additionalCosts={additionalCosts} />
-          <Button className="mt-4" type="submit">
+          <OrderSummary deliveryCost={deliveryCost} />
+          <Button className="mt-4 w-full" type="submit" disabled={isSubmitting}>
             Place order
           </Button>
         </StepCard>

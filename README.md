@@ -1,74 +1,50 @@
-# React + TypeScript + Vite
+# Mini Shop
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small e-commerce practice app: browse and filter products, manage a cart, and go through a checkout form.
 
-Currently, two official plugins are available:
+## Tech stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **React 19** + **TypeScript** (strict), bundled with **Vite**
+- **React Compiler** for automatic memoization
+- **React Router 7** (data router, lazy-loaded routes)
+- **Redux Toolkit** for cart state (persisted to `localStorage`)
+- **react-hook-form** + **yup** for the checkout form
+- **Tailwind CSS 4** with CSS-variable design tokens (light/dark theme)
+- **framer-motion** for the cart modal (code-split, loaded on first open)
 
-## React Compiler
+## Getting started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+```sh
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Scripts
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x';
-import reactDom from 'eslint-plugin-react-dom';
+| Script                 | What it does                        |
+| ---------------------- | ----------------------------------- |
+| `npm run dev`          | Start the dev server                |
+| `npm run build`        | Type-check and build for production |
+| `npm run preview`      | Serve the production build locally  |
+| `npm run lint`         | ESLint (type-aware rules)           |
+| `npm run format`       | Format all files with Prettier      |
+| `npm run format:check` | Check formatting (used in CI)       |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+CI (`.github/workflows/ci.yml`) runs lint, format check and build on every pull request.
+
+## Project structure
+
 ```
-# react-small-shop-practise
+src/
+  components/   shared UI (common/) and app frame (layout/)
+  config/       shop-wide settings (name, locale, currency)
+  context/      React context (theme)
+  data/         mock product data
+  features/     feature modules: cart, checkout, products
+  layouts/      route layouts
+  pages/        route components
+  schemas/      form validation schemas
+  store/        Redux store, slices and typed hooks
+  types/        shared TypeScript types
+  utils/        helpers and constants
+```

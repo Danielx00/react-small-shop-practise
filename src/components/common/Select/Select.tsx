@@ -10,7 +10,7 @@ export type SelectItem = {
 };
 
 type Props<T extends SelectOption> = Omit<ComponentProps<'select'>, 'children'> & {
-  items: T[];
+  items: readonly T[];
   label: string;
   wrapperClassName?: string;
 };
@@ -18,7 +18,7 @@ type Props<T extends SelectOption> = Omit<ComponentProps<'select'>, 'children'> 
 export type SelectOption = string | SelectItem;
 
 const baseClasses =
-  'w-full appearance-none rounded-lg border border-line bg-field-bg px-4 py-3 pr-10 text-content transition-[border-color,box-shadow] duration-200 ease-out hover:border-subtle focus:outline-none focus-visible:border-accent focus-visible:ring-1 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:border-field';
+  'w-full appearance-none rounded-lg border border-field bg-field-bg px-4 py-3 pr-10 text-content transition-[border-color,box-shadow] duration-200 ease-out hover:border-muted focus:outline-none focus-visible:border-accent-line focus-visible:ring-1 focus-visible:ring-accent-line disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:border-field';
 
 const Select = <T extends SelectOption>({
   label,

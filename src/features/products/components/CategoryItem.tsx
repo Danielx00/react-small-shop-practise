@@ -5,7 +5,8 @@ interface Props {
   isActive: boolean;
   onChange: (category: Category) => void;
 }
-const CartCategoryItem = ({ category, isActive, onChange }: Props) => (
+
+const CategoryItem = ({ category, isActive, onChange }: Props) => (
   <li className="mb-1">
     <button
       type="button"
@@ -16,13 +17,13 @@ const CartCategoryItem = ({ category, isActive, onChange }: Props) => (
       }`}
     >
       <span className="flex items-center justify-between">
-        <span className="transition-transform duration-300 ease-out group-hover:translate-x-1.5">
+        <span className="transition-transform duration-300 ease-out motion-safe:group-hover:translate-x-1.5">
           {category.text}
         </span>
-        {category.count && <span>{category.count}</span>}
+        {category.count != null && <span>{category.count}</span>}
       </span>
     </button>
   </li>
 );
 
-export default CartCategoryItem;
+export default CategoryItem;
