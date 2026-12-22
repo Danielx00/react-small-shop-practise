@@ -12,7 +12,7 @@ const autofillClasses =
   '[&:-webkit-autofill]:shadow-[inset_0_0_0_1000px_var(--input-bg)] [&:-webkit-autofill]:[-webkit-text-fill-color:var(--text)] [&:-webkit-autofill]:caret-content';
 
 const baseClasses =
-  'w-full rounded-lg border border-line bg-field-bg px-4 py-3 text-content placeholder:text-subtle transition-[border-color,box-shadow] duration-200 ease-out hover:border-subtle focus:outline-none focus-visible:border-accent focus-visible:ring-1 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:border-field';
+  'w-full rounded-lg border border-field bg-field-bg px-4 py-3 text-content placeholder:text-subtle transition-[border-color,box-shadow] duration-200 ease-out hover:border-muted focus:outline-none focus-visible:border-accent-line focus-visible:ring-1 focus-visible:ring-accent-line disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:border-field';
 
 const Input = ({
   type = 'text',
@@ -52,13 +52,14 @@ const Input = ({
         className={twMerge(
           baseClasses,
           autofillClasses,
-          error && 'border-danger hover:border-danger focus-visible:border-danger focus-visible:ring-danger',
+          error &&
+            'border-danger hover:border-danger focus-visible:border-danger focus-visible:ring-danger',
           className
         )}
       />
 
       {error && (
-        <p id={errorId} role="alert" className="text-danger text-xs font-medium">
+        <p id={errorId} className="text-danger text-xs font-medium">
           {error}
         </p>
       )}
