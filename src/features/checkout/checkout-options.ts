@@ -37,6 +37,5 @@ export const PAYMENT_METHODS = [
   },
 ] as const;
 
-
 export const getShippingPrice = (method?: string) =>
   SHIPPING_METHODS.find(({ value }) => value === method)?.price;
